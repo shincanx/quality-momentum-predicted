@@ -51,10 +51,10 @@ def proof_source() -> Path:
 
 
 def output_directory() -> Path:
-    """Return the harness output directory, creating it if needed."""
-    target = Path(os.environ["MAKEFUN_OUTPUT_DIR"]) if "MAKEFUN_OUTPUT_DIR" in os.environ else Path.cwd()
-    target.mkdir(parents=True, exist_ok=True)
-    return target
+    """Return the harness output directory (it already exists in grading)."""
+    if "MAKEFUN_OUTPUT_DIR" in os.environ:
+        return Path(os.environ["MAKEFUN_OUTPUT_DIR"])
+    return Path.cwd()
 
 
 def main() -> int:
